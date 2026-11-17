@@ -5,7 +5,6 @@ import com.example.moneyapp.domain.model.ExchangeRate
 import com.example.moneyapp.domain.model.LatestRate
 import com.example.moneyapp.domain.model.Money
 import com.example.moneyapp.domain.model.RateSource
-import com.example.moneyapp.domain.util.DataError
 import com.example.moneyapp.domain.util.Result
 import com.example.moneyapp.fake.FakeConnectivityObserver
 import com.example.moneyapp.fake.FakeRatesRepository
