@@ -1,6 +1,11 @@
 <resources>
     <string name="app_name" translatable="false">MoneyApp</string>
 
+    <!-- values/strings.xml -->
+    <string name="tab_converter">Converter</string>
+    <string name="tab_expenses">Expenses</string>
+    <string name="expenses_empty">No expenses yet.</string>
+
     <!-- ConverterScreen -->
     <string name="converter_screen_title">Currency converter</string>
     <string name="converter_amount_label">Amount in %1$s</string>
