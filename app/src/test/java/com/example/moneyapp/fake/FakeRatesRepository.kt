@@ -26,6 +26,9 @@ class FakeRatesRepository : RatesRepository {
         )
 
     val requestedPairs = mutableListOf<Pair<String, String>>()
+    var rateOnResult: Result<ExchangeRate, DataError> =
+        Result.Success(ExchangeRate("USD", "EUR", BigDecimal("0.9512"), LocalDate.of(2026, 12, 4)))
+    val requestedRateDates = mutableListOf<LocalDate>()
 
     override suspend fun getCurrencies(): Result<List<Currency>, DataError> =
         Result.Success(emptyList())
@@ -33,6 +36,15 @@ class FakeRatesRepository : RatesRepository {
     override suspend fun getLatestRate(base: String, quote: String): Result<LatestRate, DataError> {
         requestedPairs += base to quote
         return rateResult
+    }
+
+    override suspend fun getRateOn(
+        base: String,
+        quote: String,
+        date: LocalDate
+    ): Result<ExchangeRate, DataError> {
+        requestedRateDates += date
+        return rateOnResult
     }
 
     override suspend fun getRateHistory(

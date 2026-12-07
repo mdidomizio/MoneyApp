@@ -3,6 +3,7 @@ package com.example.moneyapp.di
 import android.content.Context
 import androidx.room.Room
 import com.example.moneyapp.data.local.CurrencyDao
+import com.example.moneyapp.data.local.ExpenseDao
 import com.example.moneyapp.data.local.MoneyDataBase
 import com.example.moneyapp.data.local.RateDao
 import dagger.Module
@@ -26,7 +27,7 @@ object DatabaseModule {
                 MoneyDataBase::class.java,
                 "money.db"
             )
-            .fallbackToDestructiveMigration(dropAllTables = true)
+            .fallbackToDestructiveMigrationFrom(dropAllTables = true, 1, 2)
             .build()
 
     @Provides
@@ -36,6 +37,10 @@ object DatabaseModule {
     @Provides
     fun provideCurrencyDao(dataBase: MoneyDataBase): CurrencyDao =
         dataBase.currencyDao()
+
+    @Provides
+    fun provideExpenseDao(dataBase: MoneyDataBase): ExpenseDao =
+        dataBase.expenseDao()
 
     @Provides
     @Singleton

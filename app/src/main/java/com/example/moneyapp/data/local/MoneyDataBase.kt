@@ -6,12 +6,14 @@ import androidx.room.RoomDatabase
 @Database(
     entities = [
         CachedRateEntity::class,
-        CachedCurrencyEntity::class
+        CachedCurrencyEntity::class,
+        ExpenseEntity::class
                ],
-    version = 2,
-    exportSchema = false
+    version = 3,
+    exportSchema = true
 )
 abstract class MoneyDataBase : RoomDatabase() {
     abstract fun rateDao(): RateDao
     abstract fun currencyDao(): CurrencyDao
+    abstract fun expenseDao(): ExpenseDao
 }

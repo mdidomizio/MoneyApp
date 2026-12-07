@@ -27,6 +27,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeParseException
 import javax.inject.Inject
 
+
 class RateRepositoryImpl @Inject constructor(
     private val api: FrankfurterApi,
     private val rateDao: RateDao,
@@ -81,6 +82,13 @@ class RateRepositoryImpl @Inject constructor(
             }
         }
     }
+
+    override suspend fun getRateOn(
+        base: String,
+        quote: String,
+        date: LocalDate
+    ): Result<ExchangeRate, DataError> =
+        safeCall { api.getRate(base, quote, date).toDomain() }
 
     private suspend fun cachedRate(base: String, quote: String): LatestRate? {
         rateDao.get(base, quote)?.let { direct ->

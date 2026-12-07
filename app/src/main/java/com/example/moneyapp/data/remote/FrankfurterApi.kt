@@ -14,11 +14,10 @@ class FrankfurterApi @Inject constructor(
     suspend fun getCurrencies(): List<CurrencyDto> =
         client.get("currencies").body()
 
-    suspend fun getRate(
-        base: String,
-        quote: String
-    ): RateDto =
-        client.get("rate/$base/$quote").body()
+    suspend fun getRate(base: String, quote: String, date: LocalDate? = null): RateDto =
+        client.get("rate/$base/$quote") {
+            date?.let { parameter("date", it.toString()) }
+        }.body()
 
     suspend fun getRateHistory(
         base: String,

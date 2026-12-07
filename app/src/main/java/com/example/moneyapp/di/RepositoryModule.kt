@@ -1,8 +1,10 @@
 package com.example.moneyapp.di
 
 import com.example.moneyapp.data.AndroidConnectivityObserver
+import com.example.moneyapp.data.ExpenseRepositoryImpl
 import com.example.moneyapp.data.RateRepositoryImpl
 import com.example.moneyapp.domain.ConnectivityObserver
+import com.example.moneyapp.domain.ExpenseRepository
 import com.example.moneyapp.domain.RatesRepository
 import dagger.Binds
 import dagger.Module
@@ -25,4 +27,8 @@ abstract class RepositoryModule {
     abstract fun bindConnectivityObserver(
         impl: AndroidConnectivityObserver
     ): ConnectivityObserver
+
+    @Binds
+    @Singleton
+    abstract fun bindExpenseRepository(impl: ExpenseRepositoryImpl): ExpenseRepository
 }

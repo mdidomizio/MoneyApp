@@ -14,6 +14,12 @@ interface RatesRepository {
         quote: String
     ): Result<LatestRate, DataError>
 
+    suspend fun getRateOn(
+        base: String,
+        quote: String,
+        date: LocalDate
+    ): Result<ExchangeRate, DataError>
+
     suspend fun getRateHistory(
         base: String,
         quote: String,
