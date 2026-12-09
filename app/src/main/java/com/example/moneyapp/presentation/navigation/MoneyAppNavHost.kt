@@ -15,12 +15,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import com.example.moneyapp.R
+import com.example.moneyapp.presentation.addexpense.AddExpenseRoot
 import com.example.moneyapp.presentation.converter.ConverterRoot
 import com.example.moneyapp.presentation.expenses.ExpensesRoot
 import kotlinx.serialization.Serializable
@@ -28,6 +31,8 @@ import kotlin.reflect.KClass
 
 @Serializable data object ConverterRoute
 @Serializable data object ExpensesRoute
+@Serializable data object ExpensesGraph
+@Serializable data object AddExpenseRoute
 
 private enum class TopLevelDestination(
     val route: Any,
@@ -36,7 +41,7 @@ private enum class TopLevelDestination(
     @DrawableRes val icon: Int,
 ) {
     CONVERTER(ConverterRoute, ConverterRoute::class, R.string.tab_converter, R.drawable.ic_converter),
-    EXPENSES(ExpensesRoute, ExpensesRoute::class, R.string.tab_expenses, R.drawable.ic_expenses),
+    EXPENSES(ExpensesGraph, ExpensesGraph::class, R.string.tab_expenses, R.drawable.ic_expenses),
 }
 
 @Composable
@@ -51,7 +56,8 @@ fun MoneyAppNavHost() {
             NavigationBar {
                 TopLevelDestination.entries.forEach { destination ->
                     NavigationBarItem(
-                        selected = currentDestination?.hasRoute(destination.routeClass) == true,
+                        selected = currentDestination?.hierarchy
+                        ?.any { it.hasRoute(destination.routeClass) } == true,
                         onClick = {
                             navController.navigate(destination.route) {
                                 popUpTo(navController.graph.findStartDestination().id) {
@@ -74,7 +80,15 @@ fun MoneyAppNavHost() {
             modifier = Modifier.padding(innerPadding),
         ) {
             composable<ConverterRoute> { ConverterRoot() }
-            composable<ExpensesRoute> { ExpensesRoot() }
+
+            navigation<ExpensesGraph>(startDestination = ExpensesRoute) {
+                composable<ExpensesRoute> {
+                    ExpensesRoot(onAddClick = { navController.navigate(AddExpenseRoute) })
+                }
+                composable<AddExpenseRoute> {
+                    AddExpenseRoot(onDone = { navController.popBackStack() })
+                }
+            }
         }
     }
 }

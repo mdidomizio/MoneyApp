@@ -7,6 +7,7 @@ import com.example.moneyapp.domain.RatesRepository
 import com.example.moneyapp.domain.model.RateSource
 import com.example.moneyapp.domain.util.Result
 import com.example.moneyapp.presentation.converter.RateUiState.*
+import com.example.moneyapp.presentation.util.sanitizeAmountInput
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -131,10 +132,7 @@ class ConverterViewModel @Inject constructor(
     }
 
     private fun updateAmount(input: String) {
-        val sanitized = input.filter {
-            it.isDigit() || it == '.' || it ==','
-        }
-        if (sanitized.count{ it == '.' || it == ','} > 1) return
+        val sanitized = sanitizeAmountInput(input) ?: return
         _uiState.update {
             it.copy(
                 amountInput = sanitized

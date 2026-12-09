@@ -1,6 +1,22 @@
 <resources>
     <string name="app_name" translatable="false">MoneyApp</string>
 
+    <string name="expense_add">Add expense</string>
+    <string name="expense_delete">Delete expense</string>
+    <string name="expenses_month_total">This month</string>
+    <string name="expense_merchant">Merchant</string>
+    <string name="expense_amount">Amount</string>
+    <string name="expense_category">Category</string>
+    <string name="expense_save">Save</string>
+    <string name="back">Back</string>
+
+    <string name="category_groceries">Groceries</string>
+    <string name="category_restaurant">Restaurant</string>
+    <string name="category_transport">Transport</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_health">Health</string>
+    <string name="category_other">Other</string>
+
     <!-- values/strings.xml -->
     <string name="tab_converter">Converter</string>
     <string name="tab_expenses">Expenses</string>

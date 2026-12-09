@@ -2,10 +2,26 @@
 <resources>
     <string name="app_name">MoneyApp</string>
 
-    <!-- values/strings.xml ===> todo -->
-    <string name="tab_converter">Converter</string>
-    <string name="tab_expenses">Expenses</string>
-    <string name="expenses_empty">No expenses yet.</string>
+    <!-- values-de/strings.xml -->
+    <string name="expense_add">Ausgabe hinzufügen</string>
+    <string name="expense_delete">Ausgabe löschen</string>
+    <string name="expenses_month_total">Diesen Monat</string>
+    <string name="expense_merchant">Händler</string>
+    <string name="expense_amount">Betrag</string>
+    <string name="expense_category">Kategorie</string>
+    <string name="expense_save">Speichern</string>
+    <string name="back">Zurück</string>
+
+    <string name="category_groceries">Lebensmittel</string>
+    <string name="category_restaurant">Restaurant</string>
+    <string name="category_transport">Verkehr</string>
+    <string name="category_shopping">Einkaufen</string>
+    <string name="category_health">Gesundheit</string>
+    <string name="category_other">Sonstiges</string>
+
+    <string name="tab_converter">Umrechner</string>
+    <string name="tab_expenses">Ausgaben</string>
+    <string name="expenses_empty">Noch keine Ausgaben.</string>
 
     <!-- ConverterScreen -->
     <string name="converter_screen_title">Währungsrechner</string>
