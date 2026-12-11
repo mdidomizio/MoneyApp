@@ -60,6 +60,9 @@ dependencies {
     implementation("androidx.compose.material:material-icons-core")
     implementation(libs.androidx.material3)
 
+    implementation(libs.mlkit.text.recognition)
+    implementation(libs.kotlinx.coroutines.play.services)
+
     implementation(libs.androidx.navigation.compose)
 
     implementation(libs.androidx.lifecycle.runtime.compose)

@@ -2,10 +2,12 @@ package com.example.moneyapp.di
 
 import com.example.moneyapp.data.AndroidConnectivityObserver
 import com.example.moneyapp.data.ExpenseRepositoryImpl
+import com.example.moneyapp.data.MlKitReceiptTextExtractor
 import com.example.moneyapp.data.RateRepositoryImpl
 import com.example.moneyapp.domain.ConnectivityObserver
 import com.example.moneyapp.domain.ExpenseRepository
 import com.example.moneyapp.domain.RatesRepository
+import com.example.moneyapp.domain.ReceiptTextExtractor
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -31,4 +33,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindExpenseRepository(impl: ExpenseRepositoryImpl): ExpenseRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindReceiptTextExtractor(impl: MlKitReceiptTextExtractor): ReceiptTextExtractor
 }

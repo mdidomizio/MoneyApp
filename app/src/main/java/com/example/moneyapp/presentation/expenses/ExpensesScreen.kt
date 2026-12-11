@@ -27,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -40,10 +41,16 @@ import java.time.format.FormatStyle
 @Composable
 fun ExpensesRoot(
     onAddClick: () -> Unit,
+    onScanClick: () -> Unit,
     viewModel: ExpensesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    ExpensesScreen(state = state, onAddClick = onAddClick, onDelete = viewModel::onDelete)
+    ExpensesScreen(
+        state = state,
+        onAddClick = onAddClick,
+        onDelete = viewModel::onDelete,
+        onScanClick = onScanClick
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -51,6 +58,7 @@ fun ExpensesRoot(
 fun ExpensesScreen(
     state: ExpensesUiState,
     onAddClick: () -> Unit,
+    onScanClick: () -> Unit,
     onDelete: (Long) -> Unit,
 ) {
     val locale = LocalConfiguration.current.locales[0]
@@ -59,7 +67,19 @@ fun ExpensesScreen(
     }
 
     Scaffold(
-        topBar = { CenterAlignedTopAppBar(title = { Text(stringResource(R.string.tab_expenses)) }) },
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = { Text(stringResource(R.string.tab_expenses)) },
+                actions = {
+                    IconButton(onClick = onScanClick) {
+                        Icon(
+                            painterResource(R.drawable.ic_scan),
+                            contentDescription = stringResource((R.string.scan_title))
+                        )
+                    }
+                }
+            )
+        },
         floatingActionButton = {
             FloatingActionButton(onClick = onAddClick) {
                 Icon(Icons.Default.Add, contentDescription = stringResource(R.string.expense_add))

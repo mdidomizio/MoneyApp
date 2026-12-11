@@ -1,6 +1,16 @@
 <resources>
     <string name="app_name" translatable="false">MoneyApp</string>
 
+    <string name="scan_title">Scan receipt</string>
+    <string name="scan_take_photo">Take photo</string>
+    <string name="scan_pick_image">Choose image</string>
+    <string name="scan_hint">Take a photo of a receipt or choose one from your gallery. The text is read on your device.</string>
+    <string name="scan_recognized_text">Recognised text</string>
+    <string name="scan_continue">Enter expense</string>
+    <string name="scan_error_unreadable">This image couldn\'t be opened.</string>
+    <string name="scan_error_no_text">No text found. Try a sharper photo in good light.</string>
+    <string name="scan_error_unknown">The text couldn\'t be read. Try again.</string>
+
     <string name="expense_add">Add expense</string>
     <string name="expense_delete">Delete expense</string>
     <string name="expenses_month_total">This month</string>

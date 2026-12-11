@@ -1,4 +1,4 @@
-package com.example.moneyapp.presentation.navigation
+package com.example.moneyapp.navigation
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -26,6 +26,7 @@ import com.example.moneyapp.R
 import com.example.moneyapp.presentation.addexpense.AddExpenseRoot
 import com.example.moneyapp.presentation.converter.ConverterRoot
 import com.example.moneyapp.presentation.expenses.ExpensesRoot
+import com.example.moneyapp.presentation.scan.ScanRoot
 import kotlinx.serialization.Serializable
 import kotlin.reflect.KClass
 
@@ -33,6 +34,7 @@ import kotlin.reflect.KClass
 @Serializable data object ExpensesRoute
 @Serializable data object ExpensesGraph
 @Serializable data object AddExpenseRoute
+@Serializable data object ScanRoute
 
 private enum class TopLevelDestination(
     val route: Any,
@@ -83,7 +85,20 @@ fun MoneyAppNavHost() {
 
             navigation<ExpensesGraph>(startDestination = ExpensesRoute) {
                 composable<ExpensesRoute> {
-                    ExpensesRoot(onAddClick = { navController.navigate(AddExpenseRoute) })
+                    ExpensesRoot(
+                        onAddClick = { navController.navigate(AddExpenseRoute) },
+                        onScanClick = { navController.navigate(ScanRoute) },
+                    )
+                }
+                composable<ScanRoute> {
+                    ScanRoot(
+                        onBack = { navController.popBackStack() },
+                        onContinue = {
+                            navController.navigate(AddExpenseRoute) {
+                                popUpTo<ScanRoute> { inclusive = true }
+                            }
+                        },
+                    )
                 }
                 composable<AddExpenseRoute> {
                     AddExpenseRoot(onDone = { navController.popBackStack() })
