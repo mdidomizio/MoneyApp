@@ -23,6 +23,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import com.example.moneyapp.R
+import com.example.moneyapp.domain.receipt.ParsedReceipt
 import com.example.moneyapp.presentation.addexpense.AddExpenseRoot
 import com.example.moneyapp.presentation.converter.ConverterRoot
 import com.example.moneyapp.presentation.expenses.ExpensesRoot
@@ -33,7 +34,20 @@ import kotlin.reflect.KClass
 @Serializable data object ConverterRoute
 @Serializable data object ExpensesRoute
 @Serializable data object ExpensesGraph
-@Serializable data object AddExpenseRoute
+@Serializable data class AddExpenseRoute(
+    val merchant: String? = null,
+    val amount: String? = null,
+    val currency: String? = null,
+    val date: String? = null,
+    val category: String? = null,)
+fun ParsedReceipt?.toAddExpenseRoute() =
+    AddExpenseRoute(
+        merchant = this?.merchant,
+        amount = this?.total?.toPlainString(),
+        currency = this?.currency,
+        date =  this?.date?.toString(),
+        category = this?.category?.name
+)
 @Serializable data object ScanRoute
 
 private enum class TopLevelDestination(
@@ -86,15 +100,15 @@ fun MoneyAppNavHost() {
             navigation<ExpensesGraph>(startDestination = ExpensesRoute) {
                 composable<ExpensesRoute> {
                     ExpensesRoot(
-                        onAddClick = { navController.navigate(AddExpenseRoute) },
+                        onAddClick = { navController.navigate(AddExpenseRoute()) },
                         onScanClick = { navController.navigate(ScanRoute) },
                     )
                 }
                 composable<ScanRoute> {
                     ScanRoot(
                         onBack = { navController.popBackStack() },
-                        onContinue = {
-                            navController.navigate(AddExpenseRoute) {
+                        onContinue = { receipt ->
+                            navController.navigate(receipt.toAddExpenseRoute()) {
                                 popUpTo<ScanRoute> { inclusive = true }
                             }
                         },

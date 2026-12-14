@@ -43,4 +43,14 @@ class RuleBasedReceiptParserTest {
     fun `text without anything usable is an error`() = runTest {
         assertEquals(Result.Error(ParseError.NOTHING_FOUND), parser.parse("..."))
     }
+
+    @Test
+    fun `text without a total is not treated as a receipt`() = runTest {
+        val text = """
+        It was the best of times, it was the worst of times,
+        it was the age of wisdom, it was the age of foolishness.
+    """.trimIndent()
+
+        assertEquals(Result.Error(ParseError.NOTHING_FOUND), parser.parse(text))
+    }
 }

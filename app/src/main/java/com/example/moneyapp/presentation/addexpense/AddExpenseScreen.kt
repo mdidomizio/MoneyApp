@@ -26,6 +26,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SelectableDates
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -83,10 +84,20 @@ fun AddExpenseScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.expense_add)) },
+                title = {
+                    Text(
+                        stringResource(
+                            if (state.isReview) R.string.expense_review
+                            else R.string.expense_add
+                        )
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back)
+                        )
                     }
                 },
             )
@@ -100,6 +111,21 @@ fun AddExpenseScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            if (state.isReview) {
+                Surface(
+                    color = MaterialTheme.colorScheme.tertiaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                    shape = MaterialTheme.shapes.medium,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        text = stringResource(R.string.expense_review_hint),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(12.dp),
+                    )
+                }
+            }
+
             OutlinedTextField(
                 value = state.merchant,
                 onValueChange = { onAction(AddExpenseAction.OnMerchantChanged(it)) },
@@ -123,11 +149,21 @@ fun AddExpenseScreen(
                 FilledTonalButton(onClick = { showCurrencyPicker = true }) { Text(state.currency) }
             }
 
-            OutlinedButton(onClick = { showDatePicker = true }, modifier = Modifier.fillMaxWidth()) {
-                Text(state.date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale)))
+            OutlinedButton(
+                onClick = { showDatePicker = true },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    state.date.format(
+                        DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale)
+                    )
+                )
             }
 
-            Text(stringResource(R.string.expense_category), style = MaterialTheme.typography.titleSmall)
+            Text(
+                stringResource(R.string.expense_category),
+                style = MaterialTheme.typography.titleSmall
+            )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Category.entries.forEach { category ->
                     FilterChip(
@@ -175,16 +211,17 @@ fun AddExpenseScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ExpenseDatePickerDialog(
     initialDate: LocalDate,
     onDateSelected: (LocalDate) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    val todayMillis = remember { LocalDate.now().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli() }
+    val todayMillis =
+        remember { LocalDate.now().atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli() }
     val pickerState = rememberDatePickerState(
-        initialSelectedDateMillis = initialDate.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli(),
+        initialSelectedDateMillis = initialDate.atStartOfDay(ZoneOffset.UTC).toInstant()
+            .toEpochMilli(),
         selectableDates = object : SelectableDates {
             override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis <= todayMillis
         },
@@ -195,7 +232,9 @@ private fun ExpenseDatePickerDialog(
         confirmButton = {
             TextButton(onClick = {
                 pickerState.selectedDateMillis?.let { millis ->
-                    onDateSelected(Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate())
+                    onDateSelected(
+                        Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate()
+                    )
                 }
             }) { Text(stringResource(android.R.string.ok)) }
         },
@@ -206,5 +245,3 @@ private fun ExpenseDatePickerDialog(
         DatePicker(state = pickerState)
     }
 }
-
-fun rememberDatePickerState(initialSelectedDateMillis: Long, selectableDates: Any) {}

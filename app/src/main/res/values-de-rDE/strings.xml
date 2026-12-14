@@ -2,16 +2,19 @@
 <resources>
     <string name="app_name">MoneyApp</string>
 
-    <!-- values-de/strings.xml todo -->
-    <string name="scan_title">Scan receipt</string>
-    <string name="scan_take_photo">Take photo</string>
-    <string name="scan_pick_image">Choose image</string>
-    <string name="scan_hint">Take a photo of a receipt or choose one from your gallery. The text is read on your device.</string>
-    <string name="scan_recognized_text">Recognised text</string>
-    <string name="scan_continue">Enter expense</string>
-    <string name="scan_error_unreadable">This image couldn\'t be opened.</string>
-    <string name="scan_error_no_text">No text found. Try a sharper photo in good light.</string>
-    <string name="scan_error_unknown">The text couldn\'t be read. Try again.</string>
+    <string name="expense_review">Ausgabe überprüfen</string>
+    <string name="expense_review_hint">Diese Angaben wurden aus deinem Beleg ausgelesen. Bitte überprüfe sie, bevor du sie speicherst.</string>
+    <string name="scan_review">Ausgabe überprüfen</string>
+    <string name="scan_enter_manually">Manuell eingeben</string>
+
+    <string name="scan_title">Beleg scannen</string>
+    <string name="scan_take_photo">Foto aufnehmen</string>
+    <string name="scan_pick_image">Bild auswählen</string>
+    <string name="scan_hint">Nimm ein Foto des Belegs auf oder wähle eines aus deiner Galerie aus. Der Text wird direkt auf deinem Gerät erkannt.</string>
+    <string name="scan_recognized_text">Erkannter Text</string>
+    <string name="scan_error_unreadable">Dieses Bild konnte nicht geöffnet werden.</string>
+    <string name="scan_error_no_text">Kein Text gefunden. Versuche es mit einem schärferen Foto bei guter Beleuchtung.</string>
+    <string name="scan_error_unknown">Der Text konnte nicht erkannt werden. Bitte versuche es erneut.</string>
 
     <string name="expense_add">Ausgabe hinzufügen</string>
     <string name="expense_delete">Ausgabe löschen</string>

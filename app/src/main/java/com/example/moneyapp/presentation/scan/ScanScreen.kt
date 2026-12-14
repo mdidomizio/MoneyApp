@@ -39,12 +39,13 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.moneyapp.R
+import com.example.moneyapp.domain.receipt.ParsedReceipt
 import com.example.moneyapp.presentation.util.toMessageRes
 
 @Composable
 fun ScanRoot(
     onBack: () -> Unit,
-    onContinue: () -> Unit,
+    onContinue: (ParsedReceipt?) -> Unit,
     viewModel: ScanViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -80,7 +81,7 @@ fun ScanScreen(
     onTakePhoto: () -> Unit,
     onPickImage: () -> Unit,
     onBack: () -> Unit,
-    onContinue: () -> Unit,
+    onContinue: (ParsedReceipt?) -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -133,8 +134,16 @@ fun ScanScreen(
                             )
                         }
                     }
-                    Button(onClick = onContinue, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.scan_continue))
+                    Button(
+                        onClick = { onContinue(state.receipt) },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            stringResource(
+                                if (state.receipt != null)R.string.scan_review
+                                else R.string.scan_enter_manually
+                            )
+                        )
                     }
                 }
                 is ScanUiState.Error -> Text(

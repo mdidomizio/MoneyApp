@@ -1,5 +1,6 @@
 package com.example.moneyapp.presentation.addexpense
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.moneyapp.domain.ExpenseRepository
@@ -33,6 +34,7 @@ data class AddExpenseUiState(
     val currencies: List<Currency> = emptyList(),
     val isSaving: Boolean = false,
     val error: DataError? = null,
+    val isReview: Boolean = false
 ) {
     val amount: BigDecimal?
         get() = amountInput.replace(',', '.').toBigDecimalOrNull()
@@ -59,9 +61,31 @@ class AddExpenseViewModel @Inject constructor(
     private val expenseRepository: ExpenseRepository,
     private val ratesRepository: RatesRepository,
     clock: Clock,
+    savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(AddExpenseUiState(date = LocalDate.now(clock)))
+    private val _uiState = MutableStateFlow(initialState(savedStateHandle, LocalDate.now(clock)))
+
+    private fun initialState(
+        handle: SavedStateHandle,
+        today: LocalDate
+    ): AddExpenseUiState {
+        val merchant = handle.get<String>("merchant")
+        val amount = handle.get<String>("amount")
+        val currency = handle.get<String>("currency")
+        val date = handle.get<String>("date")?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+        val category = handle.get<String>("category")?.let { runCatching { Category.valueOf(it) }.getOrNull() }
+
+        return AddExpenseUiState(
+            merchant = merchant.orEmpty(),
+            amountInput = amount.orEmpty(),
+            currency = currency ?: HOME_CURRENCY,
+            date = date ?: today,
+            category = category ?: Category.OTHER,
+            isReview = listOf(merchant, amount, currency, date, category).any{ it != null },
+        )
+    }
+
     val uiState = _uiState.asStateFlow()
 
     private val _events = Channel<AddExpenseEvent>()

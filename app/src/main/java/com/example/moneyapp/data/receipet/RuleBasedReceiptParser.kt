@@ -25,7 +25,7 @@ class RuleBasedReceiptParser @Inject constructor(
             currency = ReceiptRules.findCurrency(ocrText),
             category = null,
         )
-        return if (receipt.total == null && receipt.date == null && receipt.merchant == null) {
+        return if (receipt.total == null) {
             Result.Error(ParseError.NOTHING_FOUND)
         } else {
             Result.Success(receipt)

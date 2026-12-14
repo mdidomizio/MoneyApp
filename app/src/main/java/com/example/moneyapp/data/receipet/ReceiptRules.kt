@@ -59,8 +59,11 @@ internal object ReceiptRules {
         currencyTokens.firstOrNull { (regex, _) -> regex.containsMatchIn(text) }?.second
 
     fun findMerchant(lines: List<String>): String? =
-        lines.firstOrNull { line -> line.count(Char::isLetter) >= 3 && !amountRegex.containsMatchIn(line) }
-            ?.take(40)
+        lines.firstOrNull { line ->
+            line.count(Char::isLetter) >= 3 &&
+                    line.split(Regex("""\s+""")).size <= 5 &&
+                    !amountRegex.containsMatchIn(line)
+        }?.take(40)
 
     private fun safeDate(year: Int, month: Int, day: Int): LocalDate? =
         runCatching { LocalDate.of(year, month, day) }.getOrNull()
